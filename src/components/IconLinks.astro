@@ -1,0 +1,43 @@
+---
+import HomeIcon from '../assets/icons/home.svg';
+import BlogIcon from '../assets/icons/blog.svg';
+import GithubIcon from '../assets/icons/github.svg';
+import EmailIcon from '../assets/icons/email.svg';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+
+<ul class="links">
+  <li>
+    <a href={base} aria-label="Home"><HomeIcon class="icon" /></a>
+  </li>
+  <li>
+    <a href={`${base}blog/`} aria-label="Blog"><BlogIcon class="icon" /></a>
+  </li>
+  <li>
+    <a href="https://github.com/d3aux" aria-label="GitHub"><GithubIcon class="icon" /></a>
+  </li>
+  <li>
+    <a href="mailto:deauxgomissing@proton.me" aria-label="Email"><EmailIcon class="icon" /></a>
+  </li>
+</ul>
+
+<style>
+  .links {
+    display: flex;
+    gap: 1.25rem;
+    list-style: none;
+    padding: 0;
+  }
+  .links a {
+    display: inline-flex;
+  }
+  .links a:hover {
+    color: var(--accent);
+  }
+  .icon {
+    width: 2rem;
+    height: 2rem;
+    flex: none;
+  }
+</style>
