@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+
+<Base>
+  <h1>hello: about me</h1>
+  <ul>
+    <li><a href="https://github.com/d3aux">github</a></li>
+    <li><a href="mailto:deauxgomissing@proton.me">email</a></li>
+    <li><a href={`${base}blog/`}>blog</a></li>
+  </ul>
+</Base>
