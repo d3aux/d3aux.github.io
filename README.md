@@ -1,13 +1,13 @@
-# d3aux-io
+# d3aux.github.io
 
 Personal site built with [Astro](https://astro.build), deployed to GitHub Pages at
-https://d3aux.github.io/d3aux-io/.
+https://d3aux.github.io/.
 
 ## Develop
 
 ```sh
 npm install
-npm run dev      # http://localhost:4321/d3aux-io/
+npm run dev      # http://localhost:4321/
 npm run build    # outputs to dist/
 npm run preview  # serve the built site
 ```
