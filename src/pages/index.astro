@@ -1,12 +1,84 @@
 ---
 import Base from '../layouts/Base.astro';
+
+const heading = "Hey, I'm Tom.";
 ---
 
 <Base>
-    <h1>Hey, I'm Tom.</h1>
+    <h1 class="typed">
+        <span class="sr-only">{heading}</span>
+        <span class="typed-stack" aria-hidden="true">
+            <span class="typed-ghost">{heading}</span>
+            <span class="typed-live"><span class="typed-text" data-text={heading}>{heading}</span><span class="typed-cursor"></span></span>
+        </span>
+    </h1>
     <div>
         <div>I'm an engineer, seeker and locksmith.</div>
         <div>Contact me for my resume.</div>
         <div>Come back later for my blog.</div>
     </div>
 </Base>
+
+<style>
+    .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+    }
+    .typed {
+        font-family: "Courier New", Courier, monospace;
+        font-weight: bold;
+    }
+    /* The invisible ghost copy holds the heading's full size, so the
+       page doesn't shift while the live copy types out on top of it. */
+    .typed-stack {
+        display: inline-grid;
+    }
+    .typed-ghost,
+    .typed-live {
+        grid-area: 1 / 1;
+    }
+    .typed-ghost {
+        visibility: hidden;
+    }
+    .typed-cursor {
+        display: inline-block;
+        width: 1ch;
+        height: 1em;
+        vertical-align: -0.15em;
+        background: var(--accent);
+        animation: blink 1s steps(1) infinite;
+    }
+    @keyframes blink {
+        50% {
+            opacity: 0;
+        }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .typed-cursor {
+            animation: none;
+        }
+    }
+</style>
+
+<script>
+    const el = document.querySelector<HTMLElement>('.typed-text');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Without JS, or with reduced motion, the full heading is already shown.
+    if (el && !reduceMotion) {
+        const text = el.dataset.text ?? '';
+        const startDelay = 400;
+        const charDelay = 90;
+        el.textContent = '';
+        let i = 0;
+        const type = () => {
+            el.textContent = text.slice(0, ++i);
+            if (i < text.length) setTimeout(type, charDelay);
+        };
+        setTimeout(type, startDelay);
+    }
+</script>
