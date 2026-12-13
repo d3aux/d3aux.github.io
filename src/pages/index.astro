@@ -32,8 +32,14 @@ const heading = "Hey, I'm Tom.";
         font-family: "Courier New", Courier, monospace;
         font-weight: bold;
     }
-    /* The invisible ghost copy holds the heading's full size, so the
-       page doesn't shift while the live copy types out on top of it. */
+    /* Layout-shift prevention: .typed-stack is a single-cell inline grid,
+       and both children are placed in the same cell (grid-area: 1 / 1).
+       .typed-ghost is a sizer element: it holds the full heading text with
+       visibility: hidden, so it is not painted but still takes part in
+       layout. The grid track therefore sizes to the complete string from
+       first paint. .typed-live overlays it in the same cell and has its
+       text node filled in by the script, so it grows inside a box that is
+       already at its final size and surrounding content never reflows. */
     .typed-stack {
         display: inline-grid;
     }
